@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Product</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="topbar">
+    <div class="top-inner">
+        <div class="brand"><h1>Photohome 92</h1></div>
+    </div>
+</div>
+
+<div class="product-page">
+
+    <img id="mainImg">
+
+    <h2 id="name"></h2>
+    <p id="desc"></p>
+    <h2 id="price"></h2>
+
+    <button class="add-cart-btn" onclick="addToCart()">ADD TO CART</button>
+
+</div>
+
+<script src="script.js"></script>
+
+<script>
+let id = localStorage.getItem("product");
+let p = products[id];
+
+document.getElementById("name").innerText = p.name;
+document.getElementById("desc").innerText = p.desc;
+document.getElementById("price").innerText = "Rs " + p.price;
+
+document.getElementById("mainImg").src = "images/" + id + "1.jpg";
+
+function addToCart(){
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
+cart.push({name:p.name,price:p.price});
+localStorage.setItem("cart",JSON.stringify(cart));
+alert("Added 🛒");
+}
+</script>
+
+</body>
+</html>
